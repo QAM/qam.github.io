@@ -4,31 +4,37 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Math — QAM's Learning Materials</title>
-    <link rel="stylesheet" href="style.css?v=2">
+    <link rel="stylesheet" href="style.css?v=4">
     <script src="theme.js?v=2"></script>
 </head>
 <body>
     <header>
         <h1>Math</h1>
-        <p class="tagline">AMC 8 past papers, 1985&ndash;2025, with official solutions.</p>
+        <p class="tagline">AMC 8 and Math Kangaroo past papers, plus algebra references.</p>
         <nav>
             <a href="index.html">Home</a>
             <a href="ml.html">Machine Learning</a>
             <a href="math.html" aria-current="page">Math</a>
-            <a href="math-kangaroo.html">Math Kangaroo</a>
             <a href="drone.html">Drone</a>
             <a href="game.html">Game</a>
             <button type="button" id="theme-toggle" class="theme-btn">🖥️</button>
         </nav>
     </header>
 
+    <div class="subtabs" role="tablist" aria-label="Math sections">
+        <a href="#amc8" role="tab" id="tab-amc8" aria-controls="panel-amc8">AMC 8</a>
+        <a href="#kangaroo" role="tab" id="tab-kangaroo" aria-controls="panel-kangaroo">Math Kangaroo</a>
+        <a href="#algebra" role="tab" id="tab-algebra" aria-controls="panel-algebra">Algebra</a>
+    </div>
+
+    <section id="panel-amc8" class="subtab-panel" role="tabpanel" aria-labelledby="tab-amc8">
     <h2>AMC 8 archive</h2>
     <p>
         <strong>Exam</strong> and <strong>Solutions</strong> are the original scans.
         <strong>Clean exam</strong> is a re-rendered, print-friendly copy where one exists.
-        40 contests are archived, 1985&ndash;2025 (there was no AMC 8 in 2021).
-        Clean copies start at 1997; 1998 and 2007 are scan-only. 2025 is clean-copy only &mdash;
-        the scanned exam and solutions are not out yet.
+        41 contests are archived, 1985&ndash;2026 (there was no AMC 8 in 2021).
+        Clean copies start at 1997; 1998 and 2007 are scan-only. 2025 and 2026 have no scans &mdash;
+        their exams and solutions are the print-friendly copies typeset by LIVE by Po-Shen Loh.
     </p>
     <div class="table-wrap">
         <table>
@@ -37,9 +43,15 @@
             </thead>
             <tbody>
             <tr>
+                <td class="year">2026</td>
+                <td class="none">&mdash;</td>
+                <td><a href="math_download/amc8_clean/amc8-2026-solutions.pdf">Solutions</a> <span class="muted">(0.2 MB)</span></td>
+                <td><a href="math_download/amc8_clean/amc8-2026-exam.pdf">Clean exam</a> <span class="muted">(0.2 MB)</span></td>
+            </tr>
+            <tr>
                 <td class="year">2025</td>
                 <td class="none">&mdash;</td>
-                <td class="none">&mdash;</td>
+                <td><a href="math_download/amc8_clean/amc8-2025-solutions.pdf">Solutions</a> <span class="muted">(0.3 MB)</span></td>
                 <td><a href="math_download/amc8_clean/amc8-2025-exam.pdf">Clean exam</a> <span class="muted">(0.3 MB)</span></td>
             </tr>
             <tr>
@@ -280,11 +292,79 @@
         </table>
     </div>
 
-    <h2>Practice resources</h2>
+    <h3>AMC 8 practice resources</h3>
     <ul>
         <li><a href="https://artofproblemsolving.com/wiki/index.php/AMC_8_Problems_and_Solutions" target="_blank">AoPS Wiki &mdash; AMC 8 problems and solutions</a></li>
+        <li><a href="https://live.poshenloh.com/past-contests/amc8" target="_blank">LIVE by Po-Shen Loh &mdash; AMC 8 past contests, with video solutions</a></li>
         <li><a href="https://maa.org/student-programs/amc/" target="_blank">MAA &mdash; American Mathematics Competitions</a></li>
     </ul>
+
+    </section>
+
+    <section id="panel-kangaroo" class="subtab-panel" role="tabpanel" aria-labelledby="tab-kangaroo">
+    <h2>Math Kangaroo</h2>
+    <p>
+        International Math Kangaroo past papers, 2009&ndash;2026, organized by grade level.
+        Every paper comes with its <strong>questions</strong> and <strong>answer key</strong>.
+        Source: <a href="https://www.profved.com/usa-math-competitions/about-math-kangaroo-test-complete-guide-by-prof-ved/free-math-kangaroo-past-papers-with-answers/" target="_blank">Free Math Kangaroo Past Papers with Answers</a> by Prof. Ved.
+    </p>
+    <div class="grades-grid">
+        <a class="card" href="kangaroo-papers/Grade-1-2/index.html"><h3>Grade 1&ndash;2 (Felix)</h3><p>26 papers (2014&ndash;2026)</p></a>
+        <a class="card" href="kangaroo-papers/Grade-3-4/index.html"><h3>Grade 3&ndash;4 (Ecolier)</h3><p>36 papers (2009&ndash;2026)</p></a>
+        <a class="card" href="kangaroo-papers/Grade-5-6/index.html"><h3>Grade 5&ndash;6 (Benjamin)</h3><p>36 papers (2009&ndash;2026)</p></a>
+        <a class="card" href="kangaroo-papers/Grade-7-8/index.html"><h3>Grade 7&ndash;8 (Kadett)</h3><p>36 papers (2009&ndash;2026)</p></a>
+        <a class="card" href="kangaroo-papers/Grade-9-10/index.html"><h3>Grade 9&ndash;10 (Junior)</h3><p>32 papers (2009&ndash;2024)</p></a>
+        <a class="card" href="kangaroo-papers/Grade-11-12/index.html"><h3>Grade 11&ndash;12 (Student)</h3><p>32 papers (2009&ndash;2024)</p></a>
+    </div>
+
+    <h3>How to use the Kangaroo papers</h3>
+    <ol>
+        <li><strong>Pick a grade level</strong> &mdash; the one that matches, or one higher for a challenge.</li>
+        <li><strong>Select a year</strong> &mdash; start with older papers and work forward, or pick a target year.</li>
+        <li><strong>Practice under time pressure</strong> &mdash; for authentic exam practice.</li>
+        <li><strong>Check the answer key</strong> &mdash; and work out why each missed question went wrong.</li>
+        <li><strong>Track progress</strong> &mdash; keep a record of scores to see improvement over time.</li>
+    </ol>
+
+    </section>
+
+    <section id="panel-algebra" class="subtab-panel" role="tabpanel" aria-labelledby="tab-algebra">
+    <h2>Algebra</h2>
+    <ul>
+        <li><a href="https://www.obryant.us/apps/pages/index.jsp?uREC_ID=475423&amp;type=d&amp;termREC_ID=&amp;pREC_ID=922415" target="_blank">John D. O&rsquo;Bryant School &mdash; Algebra 1 textbook</a> <span class="muted">(also links Geometry, Advanced Algebra, PreCalculus and Calculus)</span></li>
+    </ul>
+
+    </section>
+
+    <script>
+    // Sub-tabs: show one section at a time, chosen by the URL hash (#amc8 by
+    // default), so links like math.html#kangaroo and the back button work.
+    // Without JavaScript every section stays visible.
+    (function () {
+        var tabs = document.querySelectorAll('.subtabs [role="tab"]');
+        var panels = document.querySelectorAll('.subtab-panel');
+        // Panels are id="panel-<name>" while the hash is #<name>, so the
+        // browser never jumps down to a panel on load.
+        function show(name) {
+            if (!document.getElementById('panel-' + name)) name = 'amc8';
+            panels.forEach(function (p) { p.hidden = p.id !== 'panel-' + name; });
+            tabs.forEach(function (t) {
+                t.setAttribute('aria-selected', t.getAttribute('href') === '#' + name ? 'true' : 'false');
+            });
+        }
+        tabs.forEach(function (t) {
+            t.addEventListener('click', function (e) {
+                e.preventDefault();
+                var hash = t.getAttribute('href');
+                if (location.hash !== hash) history.pushState(null, '', hash);
+                show(hash.slice(1));
+            });
+        });
+        window.addEventListener('popstate', function () { show(location.hash.slice(1)); });
+        window.addEventListener('hashchange', function () { show(location.hash.slice(1)); });
+        show(location.hash.slice(1));
+    })();
+    </script>
 
     <footer>
         <a href="index.html">&larr; Back to home</a>
