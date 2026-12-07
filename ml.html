@@ -6,6 +6,13 @@
     <title>Machine Learning — QAM's Learning Materials</title>
     <link rel="stylesheet" href="style.css?v=4">
     <script src="theme.js?v=2"></script>
+    <style>
+        .collection-search { margin-bottom: 1.5rem; }
+        .collection-search label { display: block; font-weight: 600; margin-bottom: .35rem; }
+        .collection-search input { width: 100%; padding: .65rem .8rem; font: inherit; color: var(--fg); background: var(--card); border: 1px solid var(--border); border-radius: 8px; }
+        .collection-search input:focus { outline: 2px solid var(--link); outline-offset: 2px; }
+        .search-status { color: var(--muted); margin: .4rem 0 0; }
+    </style>
 </head>
 <body>
     <header>
@@ -21,123 +28,248 @@
         </nav>
     </header>
 
-    <!-- First Block of List -->
-    <div>
-        <h2>LLM / Prompt</h2>
-        <ul>
-            <li><a href="https://arc.net/folder/D0472A20-9C20-4D3F-B145-D2865C0A9FEE" target="_blank">Ilya suggested papers</a></li>
-            <li><a href="https://arxiv.org/abs/2409.10173" target="_blank">jina-embeddings-v3: Multilingual Embeddings With Task LoRA</a></li>
-            <li><a href="https://www.youtube.com/watch?v=quh7z1q7-uc" target="_blank">(Youtube) Building LLMs from the Ground Up: A 3-hour Coding Workshop</a></li>
-            <li><a href="https://arxiv.org/abs/2409.02060" target="_blank">OLMoE: Open Mixture-of-Experts Language Models</a></li>
-            <li><a href="https://arxiv.org/abs/2205.13147" target="_blank">Matryoshka Representation Learning</a></li>
-            <li><a href="https://arxiv.org/abs/2407.20798" target="_blank">Diffusion Augmented Agents: A Framework for Efficient Exploration and Transfer Learning</a></li>
-            <li><a href="https://arxiv.org/abs/2407.12994" target="_blank">A Survey of Prompt Engineering Methods in Large Language Models for Different NLP Tasks</a></li>
-            <li><a href="https://arxiv.org/abs/2404.06910" target="_blank">Superposition Prompting: Improving and Accelerating Retrieval-Augmented Generation</a></li>
-            <li><a href="https://arxiv.org/abs/2408.14906" target="_blank">Writing in the Margins: Better Inference Pattern for Long Context Retrieval</a></li>
-            <li><a href="https://arxiv.org/abs/2408.16357" target="_blank">Law of Vision Representation in MLLMs</a></li>
-            <li><a href="https://arxiv.org/abs/2406.17262" target="_blank">D2LLM: Decomposed and Distilled Large Language Models for Semantic Search</a></li>
-            <li><a href="https://arxiv.org/abs/2403.02078" target="_blank">Automated Generation of Multiple-Choice Cloze Questions for Assessing English Vocabulary Using GPT-turbo 3.5</a></li>
-            <li><a href="https://arxiv.org/abs/2411.03350" target="_blank">A Comprehensive Survey of Small Language Models in the Era of Large Language Models: Techniques, Enhancements, Applications, Collaboration with LLMs, and Trustworthiness</a></li>
-            <li><a href="https://arxiv.org/abs/2411.13676" target="_blank">Hymba: A Hybrid-head Architecture for Small Language Models</a></li>
-            <li><a href="https://github.com/huggingface/smollm" target="_blank">SmolLM2 is a family of compact language models available in three size: 135M, 360M, and 1.7B parameters</a></li>
-            <li><a href="https://allenai.org/papers/tulu-3-report.pdf" target="_blank">TÜLU 3: Pushing Frontiers in Open Language Model Post-Training</a></li>
-            <li><a href="https://arxiv.org/abs/2412.03220" target="_blank">Survey of different Large Language Model Architectures: Trends, Benchmarks, and Challenges</a></li>
-            <li><a href="https://arxiv.org/abs/2412.08905" target="_blank">Phi-4 Technical Report</a></li>
-            <li><a href="https://arxiv.org/abs/2407.21783" target="_blank">The Llama 3 Herd of Models</a></li>
-            <li><a href="https://arxiv.org/abs/2501.08313" target="_blank">MiniMax-01: Scaling Foundation Models with Lightning Attention</a></li>
-        </ul>
+    <div class="collection-search" id="search-controls" hidden>
+        <label for="collection-search">Search papers and tools</label>
+        <input id="collection-search" type="search" placeholder="Search titles, topics, dates, or links" autocomplete="off">
+        <p id="search-status" class="search-status" role="status" aria-live="polite"></p>
     </div>
+    <div class="subtabs" role="tablist" aria-label="Machine learning topics">
+        <a href="#llms" role="tab" id="tab-llms" aria-controls="panel-llms">LLMs & prompting</a>
+        <a href="#inference" role="tab" id="tab-inference" aria-controls="panel-inference">Inference & systems</a>
+        <a href="#rag" role="tab" id="tab-rag" aria-controls="panel-rag">Retrieval & RAG</a>
+        <a href="#knowledge-graphs" role="tab" id="tab-knowledge-graphs" aria-controls="panel-knowledge-graphs">Knowledge graphs</a>
+        <a href="#embeddings" role="tab" id="tab-embeddings" aria-controls="panel-embeddings">Embeddings</a>
+        <a href="#agents" role="tab" id="tab-agents" aria-controls="panel-agents">Agents & harnesses</a>
+        <a href="#memory" role="tab" id="tab-memory" aria-controls="panel-memory">Agent memory</a>
+        <a href="#training" role="tab" id="tab-training" aria-controls="panel-training">Training & alignment</a>
+        <a href="#multimodal" role="tab" id="tab-multimodal" aria-controls="panel-multimodal">Multimodal & reasoning</a>
+        <a href="#other" role="tab" id="tab-other" aria-controls="panel-other">Other research</a>
+        <a href="#tools" role="tab" id="tab-tools" aria-controls="panel-tools">Tools & GitHub</a>
+    </div>
+    <p>Papers are ordered by their first arXiv submission date, newest first. Resources without a verified release date follow.</p>
 
-    <!-- Block of List -->
-    <div>
-        <h2>LLM Acceleration</h2>
+    <section id="panel-llms" class="subtab-panel" role="tabpanel" aria-labelledby="tab-llms">
+        <h2>LLMs & prompting</h2>
         <ul>
-            <li><a href="https://arxiv.org/abs/2211.17192" target="_blank">Fast Inference from Transformers via Speculative Decoding</a></li>
-            <li><a href="https://arxiv.org/abs/2302.01318" target="_blank">Accelerating Large Language Model Decoding with Speculative Sampling</a></li>
-            <li><a href="https://arxiv.org/abs/2305.09781" target="_blank">SpecInfer: Accelerating Generative Large Language Model Serving with Tree-based Speculative Inference and Verification</a></li>
-            <li><a href="https://arxiv.org/abs/2304.04487" target="_blank">Inference with Reference: Lossless Acceleration of Large Language Models</a></li>
-            
+            <li><a href="https://arxiv.org/abs/2501.08313" target="_blank">MiniMax-01: Scaling Foundation Models with Lightning Attention</a> <span class="paper-date">(2025-01-14)</span></li>
+            <li><a href="https://arxiv.org/abs/2412.08905" target="_blank">Phi-4 Technical Report</a> <span class="paper-date">(2024-12-12)</span></li>
+            <li><a href="https://arxiv.org/abs/2412.03220" target="_blank">Survey of different Large Language Model Architectures: Trends, Benchmarks, and Challenges</a> <span class="paper-date">(2024-12-04)</span></li>
+            <li><a href="https://arxiv.org/abs/2411.13676" target="_blank">Hymba: A Hybrid-head Architecture for Small Language Models</a> <span class="paper-date">(2024-11-20)</span></li>
+            <li><a href="https://arxiv.org/abs/2411.03350" target="_blank">A Comprehensive Survey of Small Language Models in the Era of Large Language Models: Techniques, Enhancements, Applications, Collaboration with LLMs, and Trustworthiness</a> <span class="paper-date">(2024-11-04)</span></li>
+            <li><a href="https://arxiv.org/abs/2409.02060" target="_blank">OLMoE: Open Mixture-of-Experts Language Models</a> <span class="paper-date">(2024-09-03)</span></li>
+            <li><a href="https://arxiv.org/abs/2407.21783" target="_blank">The Llama 3 Herd of Models</a> <span class="paper-date">(2024-07-31)</span></li>
+            <li><a href="https://arxiv.org/abs/2407.12994" target="_blank">A Survey of Prompt Engineering Methods in Large Language Models for Different NLP Tasks</a> <span class="paper-date">(2024-07-17)</span></li>
+            <li><a href="https://arxiv.org/abs/2403.02078" target="_blank">Automated Generation of Multiple-Choice Cloze Questions for Assessing English Vocabulary Using GPT-turbo 3.5</a> <span class="paper-date">(2024-03-04)</span></li>
+            <li><a href="https://www.youtube.com/watch?v=quh7z1q7-uc" target="_blank">(Youtube) Building LLMs from the Ground Up: A 3-hour Coding Workshop</a> <span class="paper-date">(date not verified)</span></li>
+            <li><a href="https://arc.net/folder/D0472A20-9C20-4D3F-B145-D2865C0A9FEE" target="_blank">Ilya suggested papers</a> <span class="paper-date">(date not verified)</span></li>
+            <li><a href="https://github.com/huggingface/smollm" target="_blank">SmolLM2 is a family of compact language models available in three size: 135M, 360M, and 1.7B parameters</a> <span class="paper-date">(date not verified)</span></li>
+            <li><a href="https://allenai.org/papers/tulu-3-report.pdf" target="_blank">TÜLU 3: Pushing Frontiers in Open Language Model Post-Training</a> <span class="paper-date">(date not verified)</span></li>
         </ul>
-    </div>
-    
-    <!-- Second Block of List -->
-    <div>
-        <h2>Retrieval-Augmented Generation</h2>
-        <ul>
-            <li><a href="https://arxiv.org/abs/2310.08560" target="_blank">MemGPT: Towards LLMs as Operating Systems</a></li>
-            <li><a href="https://arxiv.org/abs/2409.10102" target="_blank">Trustworthiness in Retrieval-Augmented Generation Systems: A Survey</a></li>
-            <li><a href="https://arxiv.org/abs/2409.10038" target="_blank">On the Diagram of Thought</a></li>
-            <li><a href="https://arxiv.org/abs/2210.03629" target="_blank">ReAct: Synergizing Reasoning and Acting in Language Models</a></li>
-            <li><a href="https://arxiv.org/abs/2402.14207" target="_blank">Assisting in Writing Wikipedia-like Articles From Scratch with Large Language Models</a></li>
-            <li><a href="https://arxiv.org/abs/2407.16833" target="_blank">Retrieval Augmented Generation or Long-Context LLMs? A Comprehensive Study and Hybrid Approach</a></li>
-            <li><a href="https://arxiv.org/abs/2407.01219" target="_blank">Searching for Best Practices in Retrieval-Augmented Generation</a></li>
-            <li><a href="https://arxiv.org/abs/2406.17419" target="_blank">Leave No Document Behind: Benchmarking Long-Context LLMs with Extended Multi-Doc QA</a></li>
-            <li><a href="https://arxiv.org/abs/2406.12566" target="_blank">RichRAG: Crafting Rich Responses for Multi-faceted Queries in Retrieval-Augmented Generation</a></li>
-            <li><a href="https://arxiv.org/abs/2310.01558" target="_blank">Making Retrieval-Augmented Language Models Robust to Irrelevant Context</a></li>
-            <li><a href="https://arxiv.org/abs/2405.20978" target="_blank">Enhancing Noise Robustness of Retrieval-Augmented Language Models with Adaptive Adversarial Training</a></li>
-            <li><a href="https://arxiv.org/abs/2411.02959" target="_blank">HtmlRAG: HTML is Better Than Plain Text for Modeling Retrieved Knowledge in RAG Systems</a></li>
-        </ul>
-    </div>
+    </section>
 
-    <!-- Block of List -->
-    <div>
-        <h2>Embedding</h2>
+    <section id="panel-inference" class="subtab-panel" role="tabpanel" aria-labelledby="tab-inference">
+        <h2>Inference & systems</h2>
         <ul>
-            <li><a href="https://arxiv.org/abs/2004.12832" target="_blank">ColBERT: Efficient and Effective Passage Search via Contextualized Late Interaction over BERT</a></li>
-            <li><a href="https://arxiv.org/abs/2409.04701" target="_blank">Late Chunking: Contextual Chunk Embeddings Using Long-Context Embedding Models</a></li>
-            <li><a href="https://github.com/NVIDIA/Cosmos-Tokenizer?tab=readme-ov-file" target="_blank">Cosmos Tokenizer: A suite of image and video neural tokenizers</a></li>
-            
+            <li><a href="https://arxiv.org/abs/2609.11294" target="_blank">Memory Compression for High-Fanout Agent Sandboxes</a> <span class="paper-date">(2026-09-10)</span></li>
+            <li><a href="https://arxiv.org/abs/2305.09781" target="_blank">SpecInfer: Accelerating Generative Large Language Model Serving with Tree-based Speculative Inference and Verification</a> <span class="paper-date">(2023-05-16)</span></li>
+            <li><a href="https://arxiv.org/abs/2304.04487" target="_blank">Inference with Reference: Lossless Acceleration of Large Language Models</a> <span class="paper-date">(2023-04-10)</span></li>
+            <li><a href="https://arxiv.org/abs/2302.01318" target="_blank">Accelerating Large Language Model Decoding with Speculative Sampling</a> <span class="paper-date">(2023-02-02)</span></li>
+            <li><a href="https://arxiv.org/abs/2211.17192" target="_blank">Fast Inference from Transformers via Speculative Decoding</a> <span class="paper-date">(2022-11-30)</span></li>
         </ul>
-    </div>
-    
-    <!-- Block of List -->
-    <div>
-        <h2>Agent</h2>
-        <ul>
-            <li><a href="https://arxiv.org/abs/2410.08328" target="_blank">Agents Thinking Fast and Slow: A Talker-Reasoner Architecture</a></li>
-        </ul>
-    </div>
+    </section>
 
-    <!-- Third Block of List -->
-    <div>
-        <h2>Optimize / Fine tune model</h2>
+    <section id="panel-rag" class="subtab-panel" role="tabpanel" aria-labelledby="tab-rag">
+        <h2>Retrieval & RAG</h2>
         <ul>
-            <li><a href="https://arxiv.org/abs/2407.14679" target="_blank">Compact Language Models via Pruning and Knowledge Distillation</a></li>
-            <li><a href="https://arxiv.org/abs/2407.16216" target="_blank">A Comprehensive Survey of LLM Alignment Techniques: RLHF, RLAIF, PPO, DPO and More</a></li>
-            <li><a href="https://arxiv.org/abs/2405.12130" target="_blank">MoRA: High-Rank Updating for Parameter-Efficient Fine-Tuning</a></li>
-            <li><a href="https://arxiv.org/abs/2304.11277" target="_blank">PyTorch FSDP: Experiences on Scaling Fully Sharded Data Parallel</a></li>
-            <li><a href="https://research.character.ai/optimizing-inference/" target="_blank">Optimizing AI Inference at Character.AI</a></li>
+            <li><a href="https://arxiv.org/abs/2609.06702" target="_blank">PARSER: Read in Parallel, Reason in Depth for Long-Context LLM Agents</a> · <a href="https://github.com/cuhk-parser/PARSER" target="_blank">GitHub</a> <span class="paper-date">(2026-09-06)</span></li>
+            <li><a href="https://arxiv.org/abs/2607.26497" target="_blank">BM25 Wins at Scale: A Scaling Study of Retrieval-Augmented Generation Paradigms</a> <span class="paper-date">(2026-07-29)</span></li>
+            <li><a href="https://arxiv.org/abs/2411.02959" target="_blank">HtmlRAG: HTML is Better Than Plain Text for Modeling Retrieved Knowledge in RAG Systems</a> <span class="paper-date">(2024-11-05)</span></li>
+            <li><a href="https://arxiv.org/abs/2409.10102" target="_blank">Trustworthiness in Retrieval-Augmented Generation Systems: A Survey</a> <span class="paper-date">(2024-09-16)</span></li>
+            <li><a href="https://arxiv.org/abs/2408.14906" target="_blank">Writing in the Margins: Better Inference Pattern for Long Context Retrieval</a> <span class="paper-date">(2024-08-27)</span></li>
+            <li><a href="https://arxiv.org/abs/2407.16833" target="_blank">Retrieval Augmented Generation or Long-Context LLMs? A Comprehensive Study and Hybrid Approach</a> <span class="paper-date">(2024-07-23)</span></li>
+            <li><a href="https://arxiv.org/abs/2407.01219" target="_blank">Searching for Best Practices in Retrieval-Augmented Generation</a> <span class="paper-date">(2024-07-01)</span></li>
+            <li><a href="https://arxiv.org/abs/2406.17419" target="_blank">Leave No Document Behind: Benchmarking Long-Context LLMs with Extended Multi-Doc QA</a> <span class="paper-date">(2024-06-25)</span></li>
+            <li><a href="https://arxiv.org/abs/2406.12566" target="_blank">RichRAG: Crafting Rich Responses for Multi-faceted Queries in Retrieval-Augmented Generation</a> <span class="paper-date">(2024-06-18)</span></li>
+            <li><a href="https://arxiv.org/abs/2405.20978" target="_blank">Enhancing Noise Robustness of Retrieval-Augmented Language Models with Adaptive Adversarial Training</a> <span class="paper-date">(2024-05-31)</span></li>
+            <li><a href="https://arxiv.org/abs/2404.06910" target="_blank">Superposition Prompting: Improving and Accelerating Retrieval-Augmented Generation</a> <span class="paper-date">(2024-04-10)</span></li>
+            <li><a href="https://arxiv.org/abs/2402.14207" target="_blank">Assisting in Writing Wikipedia-like Articles From Scratch with Large Language Models</a> <span class="paper-date">(2024-02-22)</span></li>
+            <li><a href="https://arxiv.org/abs/2310.01558" target="_blank">Making Retrieval-Augmented Language Models Robust to Irrelevant Context</a> <span class="paper-date">(2023-10-02)</span></li>
         </ul>
-    </div>
+    </section>
 
-    <!-- Fourth Block of List -->
-    <div>
-        <h2>VLM / MLLM / Reasoning</h2>
+    <section id="panel-knowledge-graphs" class="subtab-panel" role="tabpanel" aria-labelledby="tab-knowledge-graphs">
+        <h2>Knowledge graphs</h2>
         <ul>
-            <li><a href="https://arxiv.org/abs/2409.14993" target="_blank">Multi-Modal Generative AI: Multi-modal LLM, Diffusion and Beyond</a></li>
-            <li><a href="https://arxiv.org/abs/2406.09246" target="_blank">OpenVLA: An Open-Source Vision-Language-Action Model</a></li>
-            <li><a href="https://arxiv.org/abs/2411.14405" target="_blank">Marco-o1: Towards Open Reasoning Models for Open-Ended Solutions</a></li>
-            <li><a href="https://arxiv.org/abs/2411.16489" target="_blank">O1 Replication Journey -- Part 2: Surpassing O1-preview through Simple Distillation, Big Progress or Bitter Lesson?</a></li>
+            <li><a href="https://arxiv.org/abs/2609.15779" target="_blank">EvoOntology: A Self-Evolving Ontology Layer for Data Agents</a> · <a href="https://github.com/ruc-datalab/EvoOntology" target="_blank">GitHub</a> <span class="paper-date">(2026-09-14)</span></li>
+            <li><a href="https://arxiv.org/abs/2609.05339" target="_blank">Does Your Agent's Memory Survive a Model Upgrade? A Controlled Study of Memory Portability</a> <span class="paper-date">(2026-09-04)</span></li>
+            <li><a href="https://arxiv.org/abs/2608.28978" target="_blank">Selective Forgetting: A Graph-Based Memory Framework for Long-Term LLM Agents</a> <span class="paper-date">(2026-08-29)</span></li>
+            <li><a href="https://platform.claude.com/cookbook/capabilities-knowledge-graph-guide" target="_blank">Anthropic: Build a knowledge graph with Claude</a> <span class="paper-date">(date not verified)</span></li>
+            <li><a href="https://github.com/docling-project/docling-graph" target="_blank">Docling Graph: extract knowledge graphs from documents</a> <span class="paper-date">(date not verified)</span></li>
+            <li><a href="https://github.com/NVIDIA/auto-ontology" target="_blank">NVIDIA Auto Ontology</a> <span class="paper-date">(date not verified)</span></li>
+            <li><a href="https://github.com/databrickslabs/ontobricks" target="_blank">OntoBricks: ontology design and knowledge graphs on Databricks</a> <span class="paper-date">(date not verified)</span></li>
+            <li><a href="https://github.com/fabio-rovai/open-ontologies" target="_blank">open-ontologies: plan and validate ontology changes</a> <span class="paper-date">(date not verified)</span></li>
+            <li><a href="https://github.com/semantica-agi/semantica" target="_blank">Semantica: graph-native semantic layer and agent memory</a> <span class="paper-date">(date not verified)</span></li>
+            <li><a href="https://github.com/TencentCloud/TencentDB-Agent-Memory" target="_blank">TencentDB Agent Memory</a> <span class="paper-date">(date not verified)</span></li>
         </ul>
-    </div>
+    </section>
 
-    <!-- Fifth Block of List -->
-    <div>
-        <h2>Other</h2>
+    <section id="panel-embeddings" class="subtab-panel" role="tabpanel" aria-labelledby="tab-embeddings">
+        <h2>Embeddings</h2>
         <ul>
-            <li><a href="https://arxiv.org/abs/2408.14837" target="_blank">Diffusion Models Are Real-Time Game Engines</a></li>
-            <li><a href="https://arxiv.org/abs/2404.19756" target="_blank">KAN: Kolmogorov-Arnold Networks</a></li>
+            <li><a href="https://arxiv.org/abs/2409.10173" target="_blank">jina-embeddings-v3: Multilingual Embeddings With Task LoRA</a> <span class="paper-date">(2024-09-16)</span></li>
+            <li><a href="https://arxiv.org/abs/2409.04701" target="_blank">Late Chunking: Contextual Chunk Embeddings Using Long-Context Embedding Models</a> <span class="paper-date">(2024-09-07)</span></li>
+            <li><a href="https://arxiv.org/abs/2406.17262" target="_blank">D2LLM: Decomposed and Distilled Large Language Models for Semantic Search</a> <span class="paper-date">(2024-06-25)</span></li>
+            <li><a href="https://arxiv.org/abs/2205.13147" target="_blank">Matryoshka Representation Learning</a> <span class="paper-date">(2022-05-26)</span></li>
+            <li><a href="https://arxiv.org/abs/2004.12832" target="_blank">ColBERT: Efficient and Effective Passage Search via Contextualized Late Interaction over BERT</a> <span class="paper-date">(2020-04-27)</span></li>
+            <li><a href="https://github.com/NVIDIA/Cosmos-Tokenizer?tab=readme-ov-file" target="_blank">Cosmos Tokenizer: A suite of image and video neural tokenizers</a> <span class="paper-date">(date not verified)</span></li>
         </ul>
-    </div>
+    </section>
 
-    <!-- Sixth Block of List -->
-    <div>
-        <h2>RAG / Document handling library</h2>
+    <section id="panel-agents" class="subtab-panel" role="tabpanel" aria-labelledby="tab-agents">
+        <h2>Agents & harnesses</h2>
         <ul>
-            <li><a href="https://github.com/DS4SD/docling?tab=readme-ov-file" target="_blank">Docling parses documents and exports them to the desired format with ease and speed</a></li>
-            <li><a href="https://github.com/crewAIInc/crewAI" target="_blank">CrewAI Agent framework</a></li>
+            <li><a href="https://arxiv.org/abs/2612.02442" target="_blank">Freehand: The Bitter Lesson Comes to Agent Harnesses</a> · <a href="https://github.com/microsoft/FreeHand" target="_blank">GitHub</a> <span class="paper-date">(2026-12-01)</span></li>
+            <li><a href="https://arxiv.org/abs/2610.22732" target="_blank">TokenEconomizer: Experience-Driven Black-Box Cost Control for Coding Agents</a> · <a href="https://github.com/microsoft/TokenEconomizer" target="_blank">GitHub</a> <span class="paper-date">(2026-10-15)</span></li>
+            <li><a href="https://arxiv.org/abs/2610.13025" target="_blank">Evo²: Evolving the Evolver through Weight-Harness Co-Evolution</a> <span class="paper-date">(2026-10-09)</span></li>
+            <li><a href="https://arxiv.org/abs/2610.12274" target="_blank">HarnessSQL: Harness-Native Training for SQL Agents in Realistic Database Environments</a> <span class="paper-date">(2026-10-08)</span></li>
+            <li><a href="https://arxiv.org/abs/2610.07832" target="_blank">Harness Engineering for Software Engineering via Modular Executable Dev-Primitives</a> <span class="paper-date">(2026-10-06)</span></li>
+            <li><a href="https://arxiv.org/abs/2609.24972" target="_blank">RRSI: Regularized Recursive Self-Improvement of Agent Harnesses</a> · <a href="https://github.com/google-research/rrsi" target="_blank">GitHub</a> <span class="paper-date">(2026-09-21)</span></li>
+            <li><a href="https://arxiv.org/abs/2609.09153" target="_blank">Procedural Graphs: Self-Evolving Execution Structures for LLM Agents</a> <span class="paper-date">(2026-09-08)</span></li>
+            <li><a href="https://arxiv.org/abs/2605.18747" target="_blank">Code as Agent Harness</a> <span class="paper-date">(2026-05-18)</span></li>
+            <li><a href="https://arxiv.org/abs/2410.08328" target="_blank">Agents Thinking Fast and Slow: A Talker-Reasoner Architecture</a> <span class="paper-date">(2024-10-10)</span></li>
+            <li><a href="https://arxiv.org/abs/2407.20798" target="_blank">Diffusion Augmented Agents: A Framework for Efficient Exploration and Transfer Learning</a> <span class="paper-date">(2024-07-30)</span></li>
+            <li><a href="https://arxiv.org/abs/2210.03629" target="_blank">ReAct: Synergizing Reasoning and Acting in Language Models</a> <span class="paper-date">(2022-10-06)</span></li>
         </ul>
-    </div>
+    </section>
+
+    <section id="panel-memory" class="subtab-panel" role="tabpanel" aria-labelledby="tab-memory">
+        <h2>Agent memory</h2>
+        <ul>
+            <li><a href="https://arxiv.org/abs/2611.18856" target="_blank">Self-Improvement Memory Enables Continual Recursive Self-Improvement</a> <span class="paper-date">(2026-11-13)</span></li>
+            <li><a href="https://arxiv.org/abs/2611.05306" target="_blank">You don't need long context</a> <span class="paper-date">(2026-11-03)</span></li>
+            <li><a href="https://arxiv.org/abs/2610.34073" target="_blank">Memory Tax: Dissecting the Net Value of Agent Memory</a> · <a href="https://github.com/hexuan21/MemoryTax" target="_blank">GitHub</a> <span class="paper-date">(2026-10-25)</span></li>
+            <li><a href="https://arxiv.org/abs/2609.37725" target="_blank">Context Language Models</a> · <a href="https://github.com/facebookresearch/context-language-models" target="_blank">GitHub</a> <span class="paper-date">(2026-09-29)</span></li>
+            <li><a href="https://arxiv.org/abs/2609.23986" target="_blank">Jev-Mem: System-One-Controlled Agentic Memory for Efficient AI Agents</a> · <a href="https://github.com/libingzheren/Jev-Mem" target="_blank">GitHub</a> <span class="paper-date">(2026-09-21)</span></li>
+            <li><a href="https://arxiv.org/abs/2605.28773" target="_blank">Rethinking Memory as Continuously Evolving Connectivity (FluxMem)</a> · <a href="https://github.com/zjunlp/LightMem" target="_blank">GitHub</a> <span class="paper-date">(2026-05-27)</span></li>
+            <li><a href="https://arxiv.org/abs/2310.08560" target="_blank">MemGPT: Towards LLMs as Operating Systems</a> <span class="paper-date">(2023-10-12)</span></li>
+        </ul>
+    </section>
+
+    <section id="panel-training" class="subtab-panel" role="tabpanel" aria-labelledby="tab-training">
+        <h2>Training & alignment</h2>
+        <ul>
+            <li><a href="https://arxiv.org/abs/2407.16216" target="_blank">A Comprehensive Survey of LLM Alignment Techniques: RLHF, RLAIF, PPO, DPO and More</a> <span class="paper-date">(2024-07-23)</span></li>
+            <li><a href="https://arxiv.org/abs/2407.14679" target="_blank">Compact Language Models via Pruning and Knowledge Distillation</a> <span class="paper-date">(2024-07-19)</span></li>
+            <li><a href="https://arxiv.org/abs/2405.12130" target="_blank">MoRA: High-Rank Updating for Parameter-Efficient Fine-Tuning</a> <span class="paper-date">(2024-05-20)</span></li>
+            <li><a href="https://arxiv.org/abs/2304.11277" target="_blank">PyTorch FSDP: Experiences on Scaling Fully Sharded Data Parallel</a> <span class="paper-date">(2023-04-21)</span></li>
+            <li><a href="https://research.character.ai/optimizing-inference/" target="_blank">Optimizing AI Inference at Character.AI</a> <span class="paper-date">(date not verified)</span></li>
+        </ul>
+    </section>
+
+    <section id="panel-multimodal" class="subtab-panel" role="tabpanel" aria-labelledby="tab-multimodal">
+        <h2>Multimodal & reasoning</h2>
+        <ul>
+            <li><a href="https://arxiv.org/abs/2605.15178" target="_blank">SANA-WM: Efficient Minute-Scale World Modeling with Hybrid Linear Diffusion Transformer</a> · <a href="https://github.com/NVlabs/Sana" target="_blank">GitHub</a> <span class="paper-date">(2026-05-14)</span></li>
+            <li><a href="https://arxiv.org/abs/2503.09641" target="_blank">SANA-Sprint: One-Step Diffusion with Continuous-Time Consistency Distillation</a> · <a href="https://github.com/NVlabs/Sana" target="_blank">GitHub</a> <span class="paper-date">(2025-03-12)</span></li>
+            <li><a href="https://arxiv.org/abs/2411.16489" target="_blank">O1 Replication Journey -- Part 2: Surpassing O1-preview through Simple Distillation, Big Progress or Bitter Lesson?</a> <span class="paper-date">(2024-11-25)</span></li>
+            <li><a href="https://arxiv.org/abs/2411.14405" target="_blank">Marco-o1: Towards Open Reasoning Models for Open-Ended Solutions</a> <span class="paper-date">(2024-11-21)</span></li>
+            <li><a href="https://arxiv.org/abs/2409.14993" target="_blank">Multi-Modal Generative AI: Multi-modal LLM, Diffusion and Beyond</a> <span class="paper-date">(2024-09-23)</span></li>
+            <li><a href="https://arxiv.org/abs/2409.10038" target="_blank">On the Diagram of Thought</a> <span class="paper-date">(2024-09-16)</span></li>
+            <li><a href="https://arxiv.org/abs/2408.16357" target="_blank">Law of Vision Representation in MLLMs</a> <span class="paper-date">(2024-08-29)</span></li>
+            <li><a href="https://arxiv.org/abs/2406.09246" target="_blank">OpenVLA: An Open-Source Vision-Language-Action Model</a> <span class="paper-date">(2024-06-13)</span></li>
+        </ul>
+    </section>
+
+    <section id="panel-other" class="subtab-panel" role="tabpanel" aria-labelledby="tab-other">
+        <h2>Other research</h2>
+        <ul>
+            <li><a href="https://arxiv.org/abs/2608.10257" target="_blank">GenRec: An LLM-Backed Recommendation Ranker at Netflix</a> <span class="paper-date">(2026-08-10)</span></li>
+            <li><a href="https://arxiv.org/abs/2603.09229" target="_blank">Flash-KMeans: Fast and Memory-Efficient Exact K-Means</a> · <a href="https://github.com/svg-project/flash-kmeans" target="_blank">GitHub</a> <span class="paper-date">(2026-03-10)</span></li>
+            <li><a href="https://arxiv.org/abs/2408.14837" target="_blank">Diffusion Models Are Real-Time Game Engines</a> <span class="paper-date">(2024-08-27)</span></li>
+            <li><a href="https://arxiv.org/abs/2404.19756" target="_blank">KAN: Kolmogorov-Arnold Networks</a> <span class="paper-date">(2024-04-30)</span></li>
+        </ul>
+    </section>
+
+    <section id="panel-tools" class="subtab-panel" role="tabpanel" aria-labelledby="tab-tools">
+        <h2>Tools & GitHub</h2>
+        <ul>
+            <li><a href="https://github.com/FalkorDB/Auryn" target="_blank">Auryn: cross-repository code graph for coding agents</a> <span class="paper-date">(date not verified)</span></li>
+            <li><a href="https://github.com/colbymchenry/codegraph" target="_blank">CodeGraph: code knowledge graph for coding agents</a> <span class="paper-date">(date not verified)</span></li>
+            <li><a href="https://github.com/flashus/detrix" target="_blank">Detrix: inspect running code</a> <span class="paper-date">(date not verified)</span></li>
+            <li><a href="https://github.com/crewAIInc/crewAI" target="_blank">CrewAI Agent framework</a> <span class="paper-date">(date not verified)</span></li>
+            <li><a href="https://github.com/DS4SD/docling?tab=readme-ov-file" target="_blank">Docling parses documents and exports them to the desired format with ease and speed</a> <span class="paper-date">(date not verified)</span></li>
+            <li><a href="https://github.com/VectifyAI/PageIndex" target="_blank">PageIndex</a> <span class="paper-date">(date not verified)</span></li>
+            <li><a href="https://github.com/datalab-to/surya" target="_blank">Surya OCR</a> <span class="paper-date">(date not verified)</span></li>
+        </ul>
+    </section>
+
+    <section id="search-results" hidden aria-label="Search results"></section>
+    <script>
+    // Sub-tabs: show one section at a time, chosen by the URL hash (#llms by
+    // default), so links like ml.html#memory and the back button work.
+    // Without JavaScript every section stays visible.
+    (function () {
+        var tabs = document.querySelectorAll('.subtabs [role="tab"]');
+        var panels = document.querySelectorAll('.subtab-panel');
+        var search = document.getElementById('collection-search');
+        var results = document.getElementById('search-results');
+        var status = document.getElementById('search-status');
+        document.getElementById('search-controls').hidden = false;
+        // Panels are id="panel-<name>" while the hash is #<name>, so the
+        // browser never jumps down to a panel on load.
+        function show(name) {
+            if (!document.getElementById('panel-' + name)) name = 'llms';
+            search.value = '';
+            status.textContent = '';
+            results.hidden = true;
+            results.replaceChildren();
+            panels.forEach(function (p) { p.hidden = p.id !== 'panel-' + name; });
+            tabs.forEach(function (t) {
+                t.setAttribute('aria-selected', t.getAttribute('href') === '#' + name ? 'true' : 'false');
+            });
+        }
+        search.addEventListener('input', function () {
+            var query = search.value.trim().toLowerCase();
+            if (!query) { show(location.hash.slice(1)); return; }
+            var terms = query.split(/\s+/);
+            var count = 0;
+            results.replaceChildren();
+            tabs.forEach(function (tab) { tab.setAttribute('aria-selected', 'false'); });
+            panels.forEach(function (panel) {
+                var heading = panel.querySelector('h2');
+                var matches = Array.from(panel.querySelectorAll('li')).filter(function (item) {
+                    var text = (heading.textContent + ' ' + item.textContent + ' ' +
+                        Array.from(item.querySelectorAll('a')).map(function (a) { return a.href; }).join(' ')).toLowerCase();
+                    return terms.every(function (term) { return text.includes(term); });
+                });
+                panel.hidden = true;
+                if (!matches.length) return;
+                var group = document.createElement('section');
+                var title = document.createElement('h2');
+                var list = document.createElement('ul');
+                title.textContent = heading.textContent;
+                group.appendChild(title);
+                matches.forEach(function (item) { list.appendChild(item.cloneNode(true)); });
+                group.appendChild(list);
+                results.appendChild(group);
+                count += matches.length;
+            });
+            results.hidden = false;
+            status.textContent = count ? count + (count === 1 ? ' result' : ' results') + ' across all topics.' : 'No matching papers or tools.';
+        });
+        tabs.forEach(function (t) {
+            t.addEventListener('click', function (e) {
+                e.preventDefault();
+                var hash = t.getAttribute('href');
+                if (location.hash !== hash) history.pushState(null, '', hash);
+                show(hash.slice(1));
+            });
+        });
+        window.addEventListener('popstate', function () { show(location.hash.slice(1)); });
+        window.addEventListener('hashchange', function () { show(location.hash.slice(1)); });
+        show(location.hash.slice(1));
+    })();
+    </script>
 
     <footer>
         <a href="index.html">&larr; Back to home</a>
